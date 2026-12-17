@@ -1645,6 +1645,49 @@ body.menu-open { overflow: hidden; }
 .reel + .records { padding-top: 0; }
 .bio.light { padding-bottom: 40px; }
 .bio + .worked { padding-top: 40px; }
+
+/* ---------- HERO SLIDES ---------- */
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; filter: grayscale(1) contrast(1.05); }
+.hero-slide.is-on { opacity: 1; }
+.hero-ground.hero-slide { filter: none; }
+.hero-slide:not(.hero-ground) { background-size: cover; background-position: center; background-color: #000; }
+.hero-slide.hero-slide-2 { background-position: 62% 40%; }
+.hero-slide.hero-slide-3 { background-position: 40% 35%; }
+.hero-photo-credit { position: absolute; left: auto; right: var(--gutter); bottom: 14px; z-index: 3; display: flex; align-items: center; gap: 18px; font-size: 12px; color: color-mix(in srgb, var(--cream) 78%, transparent); text-align: right; }
+.hero-cap { line-height: 1.45; }
+.hero-cap em { font-style: italic; color: var(--cream); }
+.hero-cap small { display: block; font-size: 11px; opacity: 0.75; }
+.hero-ctrl { display: flex; align-items: center; gap: 8px; }
+.hero-count { font-size: 11px; letter-spacing: 0.14em; margin-right: 4px; }
+.hero-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent); background: transparent; color: var(--cream); font-size: 15px; line-height: 1; cursor: pointer; transition: border-color 200ms ease, background 200ms ease; }
+.hero-arrow:hover { border-color: var(--cream); background: color-mix(in srgb, var(--cream) 12%, transparent); }
+@media (max-width: 720px) {
+  .hero-slide.hero-slide-2 { background-position: 66% center; }
+  .hero-slide.hero-slide-3 { background-position: 33% center; }
+  .hero-photo-credit { left: var(--gutter); right: var(--gutter); bottom: 10px; justify-content: space-between; text-align: left; font-size: 11px; }
+  .hero-count { display: none; }
+  .hero-lower { padding-bottom: 62px; }
+  .hero-arrow { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+
+/* ---------- BIO COLLAPSE ---------- */
+.bio-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 26px; font-size: 15px; letter-spacing: 0.04em; color: var(--gold); border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+.bio-more summary::-webkit-details-marker { display: none; }
+.bio-more summary .plus { transition: transform 250ms ease; }
+.bio-more[open] summary .plus { transform: rotate(45deg); }
+.bio-more[open] summary .lbl-open { display: none; }
+.bio-more:not([open]) summary .lbl-close { display: none; }
+
+/* ---------- PRESS KIT ---------- */
+.press-kit { margin: 64px auto 0; max-width: 700px; text-align: left; }
+.press-kit h3 { text-align: center; }
+.press-kit h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0 0 10px; color: var(--cream); }
+.press-kit ul { list-style: none; margin: 0; padding: 0; }
+.press-kit li a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hair); font-size: 15px; transition: color 200ms ease, padding 200ms ease; }
+.press-kit li a:hover { color: var(--gold); padding-left: 6px; }
+.press-kit li a span:last-child { opacity: 0.7; }
+.press-kit .download-note { margin-top: 14px; text-align: center; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c2a426bfd30435d8ba278f86645f379"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -1688,7 +1731,9 @@ body.menu-open { overflow: hidden; }
 <!-- ===================== HERO ===================== -->
 <main id="main-content">
 <header class="hero grain" id="top">
-  <div class="hero-ground"></div>
+  <div class="hero-ground hero-slide is-on" data-cap="<em>La Cenerentola</em> · Dandini · Arizona Opera · 2026" data-credit="Photo © Tim Trumble"></div>
+  <div class="hero-slide hero-slide-2" data-bg="assets/optimized/gg-fellow-travelers-potter-1-2400.webp" data-bg-m="assets/optimized/gg-fellow-travelers-potter-1-1280.webp" data-cap="<em>Fellow Travelers</em> · Senator Potter · The Glimmerglass Festival · 2026" data-credit="Photo © Brent DeLanoy"></div>
+  <div class="hero-slide hero-slide-3" data-bg="assets/optimized/boheme-aspen-polenzani-2400.webp" data-bg-m="assets/optimized/boheme-aspen-polenzani-1280.webp" data-cap="<em>La bohème</em> · Marcello, with Matthew Polenzani · Aspen Music Festival · 2025" data-credit="Photo © Diego Redel"></div>
   <div class="hero-vignette"></div>
 
   <h1 class="masthead">
@@ -1706,7 +1751,14 @@ body.menu-open { overflow: hidden; }
       </div>
     </div>
   </div>
-  <span class="hero-photo-credit">Photo © Tim Trumble</span>
+  <div class="hero-photo-credit">
+    <span class="hero-cap" aria-live="polite"><em>La Cenerentola</em> · Dandini · Arizona Opera · 2026<small>Photo © Tim Trumble</small></span>
+    <span class="hero-ctrl">
+      <span class="hero-count">01 / 03</span>
+      <button type="button" class="hero-arrow" data-dir="-1" aria-label="Previous photograph">←</button>
+      <button type="button" class="hero-arrow" data-dir="1" aria-label="Next photograph">→</button>
+    </span>
+  </div>
 </header>
 
 <!-- ===================== ARTIST OVERVIEW ===================== -->
@@ -1946,9 +1998,15 @@ body.menu-open { overflow: hidden; }
 
       <div class="bio-body reveal">
         <p class="dropcap">
-          Baritone Yichen Xue was a 2026 Resident Artist at The Glimmerglass Festival, where he appeared in <em>Fellow Travelers</em> (Senator Potter / General Airlie / Bartender) and <em>Madama Butterfly</em> (Imperial Commissioner).
+          Baritone Yichen Xue’s 2026–27 season includes the Mandarin (covering Ping) in Puccini’s <em>Turandot</em> at Virginia Opera, where he is an Emerging Artist, and Count Almaviva in Mozart’s <em>Le nozze di Figaro</em> with Opera Company of Middlebury on June 11, 2027.
         </p>
 
+        <p>
+          He was a 2026 Resident Artist at The Glimmerglass Festival, where he appeared in <em>Fellow Travelers</em> (Senator Potter / General Airlie / Bartender) and <em>Madama Butterfly</em> (Imperial Commissioner).
+        </p>
+
+        <details class="bio-more">
+          <summary><span class="lbl-open">Full biography</span><span class="lbl-close">Show less</span><span class="plus" aria-hidden="true">+</span></summary>
         <p>
           He recently completed two seasons as a Marion Roose Pullin Studio Artist at Arizona Opera, where he performed Dandini in <em>La Cenerentola</em>, Schaunard in <em>La bohème</em>, Nardo in <em>La finta giardiniera</em>, and covered both Sharpless in <em>Madama Butterfly</em> and Amonasro in <em>Aida</em>. He has also appeared as Yamadori and the Imperial Commissioner in <em>Madama Butterfly</em> with Arizona Opera and Opera Grand Rapids. As a Renée Fleming Fellow at the Aspen Music Festival, he performed Marcello in <em>La bohème</em>.
         </p>
@@ -1964,6 +2022,7 @@ body.menu-open { overflow: hidden; }
         <p>
           Originally from Anshan, China, Yichen holds a Master of Arts and a Bachelor of Music from Hunter College–CUNY and the Manhattan School of Music, respectively.
         </p>
+        </details>
 
         <dl class="bio-meta">
           <div><dt>Voice</dt><dd>Baritone</dd></div>
@@ -2314,14 +2373,7 @@ body.menu-open { overflow: hidden; }
         <a class="btn solid" href="mailto:contact@yichenxue.com">
           Write to Yichen <span aria-hidden="true">→</span>
         </a>
-        <a class="btn" href="downloads/Yichen-Xue-Baritone-Resume-2026.pdf" download>
-          Download résumé · PDF
-        </a>
-        <a class="btn" href="assets/main-headshot.jpeg" download="Yichen-Xue-Headshot.jpg">Download headshot · JPG</a>
-        <a class="btn" href="assets/portrait-3.jpg" download="Yichen-Xue-Portrait-Daniel-Welch.jpg">Download portrait · JPG</a>
       </div>
-
-      <p class="download-note">Portrait photograph © Daniel Welch. Please retain the photographer credit when using the portrait.</p>
 
       <div class="inquiry-meta">
         <div>
@@ -2336,6 +2388,17 @@ body.menu-open { overflow: hidden; }
           <span class="lbl">Recordings</span>
           <a href="https://open.spotify.com/artist/3cbrG0MbM4PA1mGUjGlrlt" target="_blank" rel="noopener">Spotify</a>
         </div>
+      </div>
+      <div class="press-kit">
+        <h3>Press kit</h3>
+        <ul>
+          <li><a href="downloads/Yichen-Xue-Baritone-Resume-2026.pdf" download><span>Résumé</span><span>PDF ↓</span></a></li>
+          <li><a href="downloads/Yichen-Xue-Biography-Short.txt" download><span>Short biography · 120 words</span><span>TXT ↓</span></a></li>
+          <li><a href="downloads/Yichen-Xue-Biography-Full.txt" download><span>Full biography</span><span>TXT ↓</span></a></li>
+          <li><a href="assets/main-headshot.jpeg" download="Yichen-Xue-Headshot.jpg"><span>Headshot</span><span>JPG ↓</span></a></li>
+          <li><a href="assets/portrait-3.jpg" download="Yichen-Xue-Portrait-Daniel-Welch.jpg"><span>Portrait</span><span>JPG ↓</span></a></li>
+        </ul>
+        <p class="download-note">Portrait photograph © Daniel Welch. Please retain the photographer credit when using the portrait.</p>
       </div>
     </div>
   </div>
@@ -2503,6 +2566,23 @@ body.menu-open { overflow: hidden; }
     grid.classList.toggle('open', !open);
     label.textContent = open ? 'View Collaborators' : 'Hide Collaborators';
   });
+})();
+
+/* Hero photo carousel: Dandini first; others load after the page. */
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.hero-slide'));
+  if(slides.length<2) return;
+  var cap=document.querySelector('.hero-cap'), cnt=document.querySelector('.hero-count');
+  var mobile=window.matchMedia('(max-width: 720px)').matches, i=0, timer=null, loaded=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(){ if(loaded) return; loaded=true; slides.forEach(function(s){ var u=s.getAttribute(mobile?'data-bg-m':'data-bg'); if(u) s.style.backgroundImage='url("'+u+'")'; }); }
+  function show(n){ load(); slides[i].classList.remove('is-on'); i=(n+slides.length)%slides.length; slides[i].classList.add('is-on');
+    cap.innerHTML=slides[i].getAttribute('data-cap')+'<small>'+slides[i].getAttribute('data-credit')+'</small>';
+    if(cnt) cnt.textContent='0'+(i+1)+' / 0'+slides.length; }
+  function start(){ if(reduce) return; clearInterval(timer); timer=setInterval(function(){ if(!document.hidden && window.scrollY < innerHeight) show(i+1); }, 7000); }
+  document.querySelectorAll('.hero-arrow').forEach(function(b){ b.addEventListener('click', function(){ show(i+parseInt(b.getAttribute('data-dir'),10)); start(); }); });
+  window.addEventListener('load', function(){ setTimeout(load, 1200); });
+  start();
 })();
 </script>
 
